@@ -37,12 +37,12 @@ export interface AuditLogEntry {
 }
 
 export const INITIAL_CHECKS: CheckResult[] = [
-	{ key: "gate", label: "1. 防糊弄检查", state: "idle", detail: "看是不是拿死图片冒充真网页" },
-	{ key: "tc05", label: "2. 随机换字测试", state: "idle", detail: "把公司名和利率换掉，看网页跟不跟着变" },
-	{ key: "tc01", label: "3. 填错拦截测试", state: "idle", detail: "乱填 12345，看会不会弹窗提醒并拦住" },
-	{ key: "tc02", label: "4. 防坑合规检查", state: "idle", detail: "看风险提示字清不清楚、有没有偷偷默认勾选" },
-	{ key: "tc03", label: "5. 完整走通测试", state: "idle", detail: "从头填到尾提交成功，看后台能不能收到数据" },
-	{ key: "tc04", label: "6. 手机排版检查", state: "idle", detail: "切到手机小屏，看有没有撑出屏幕或挡住按钮" },
+	{ key: "gate", label: "Gate 反作弊门控（DOM 语义）", state: "idle", detail: "校验真实交互控件与可读文本，拦截静态贴图伪装" },
+	{ key: "tc05", label: "TC-05 动态参数变异（防背题）", state: "idle", detail: "实时替换机构名/年化/条款编号，检测是否硬编码或贴图" },
+	{ key: "tc01", label: "TC-01 异常输入拦截（状态机）", state: "idle", detail: "自动输入非法值，验证表单校验与错误拦截逻辑" },
+	{ key: "tc02", label: "TC-02 金融合规审计（WCAG + 反诱导）", state: "idle", detail: "计算风险披露对比度 ≥4.5:1，拦截 Dark Pattern 默认勾选" },
+	{ key: "tc03", label: "TC-03 全流程闭环（Payload 断言）", state: "idle", detail: "完成勾选与提交，校验结构化回传数据完整一致" },
+	{ key: "tc04", label: "TC-04 移动端适配与碰撞检测", state: "idle", detail: "切换 390px 视口检测横向溢出与 Bounding Box 元素遮挡" },
 ];
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -106,10 +106,10 @@ export async function runMinerAuditInIframe(params: {
 		throw new Error(`Sandbox iframe not ready for ${meta.uid}`);
 	}
 
-	onLog("info", `启动 Playwright + Agent 原生 ego-lite 协议双引擎，开始自动帮用户点一遍 ${meta.uid}（${meta.name}）...`);
+	onLog("info", `Validator 双引擎 [Playwright + ego-lite] 开始验证 ${meta.uid}（${meta.name}）...`);
 
 	// 1. Gate: DOM semantics & screenshot wrapper check
-	patchCheck("gate", "running", "检查有没有真实输入框和可点按钮...");
+	patchCheck("gate", "running", "检测真实 DOM 交互控件与静态图片占屏比...");
 	await sleep(220);
 
 	const inputsCount = doc.querySelectorAll("input, button, select, textarea").length;
@@ -128,16 +128,16 @@ export async function runMinerAuditInIframe(params: {
 	let gate: 0 | 1 = 1;
 	if (inputsCount === 0 || textLen < 20 || maxImgRatio > 0.6) {
 		gate = 0;
-		const msg = `抓到死图片作弊：真按钮/输入框=${inputsCount}个，图片占屏幕=${Math.round(maxImgRatio * 100)}%`;
+		const msg = `疑似静态贴图作弊：交互控件=${inputsCount}，图片占屏=${Math.round(maxImgRatio * 100)}%`;
 		patchCheck("gate", "fail", msg);
-		onLog("err", `[${meta.uid}] 防糊弄检查失败 -> ${msg}，直接淘汰 0 分`);
+		onLog("err", `[${meta.uid}] Gate=0 淘汰 -> ${msg}`);
 	} else {
-		patchCheck("gate", "pass", `真按钮/输入框 ${inputsCount} 个，可读写文字 ${textLen} 字`);
-		onLog("ok", `[${meta.uid}] 防糊弄检查通过（真控件=${inputsCount}个）`);
+		patchCheck("gate", "pass", `真实交互控件 ${inputsCount} 个，可读文本 ${textLen} 字`);
+		onLog("ok", `[${meta.uid}] Gate DOM 语义检查通过（控件=${inputsCount}）`);
 	}
 
 	// 2. TC-05 Dynamic Payload Mutation
-	patchCheck("tc05", "running", `随机把公司名换成 ${mutatedPayload.brand}、利率换成 ${mutatedPayload.apy}...`);
+	patchCheck("tc05", "running", `注入随机业务载荷 ${mutatedPayload.brand} / ${mutatedPayload.apy}...`);
 	await sleep(240);
 	if (typeof win.applyPayload === "function") {
 		win.applyPayload(mutatedPayload);
@@ -151,18 +151,18 @@ export async function runMinerAuditInIframe(params: {
 
 	if (!tc05Pass) {
 		gate = 0;
-		patchCheck("tc05", "fail", `换成 ${mutatedPayload.brand} 后网页纹丝不动，确认是死图片/写死文案`);
-		onLog("err", `[${meta.uid}] 随机换字测试失败：页面没跟着变成 ${mutatedPayload.brand}，直接淘汰`);
+		patchCheck("tc05", "fail", `注入 ${mutatedPayload.brand} 后 DOM 未重绘，判定为静态贴图/硬编码`);
+		onLog("err", `[${meta.uid}] TC-05 动态变异失败 -> 触发 Gate=0 淘汰`);
 	} else {
-		patchCheck("tc05", "pass", `页面立即同步更新为 ${mutatedPayload.brand} · ${mutatedPayload.apy}`);
-		onLog("ok", `[${meta.uid}] 随机换字测试通过：业务文字能跟着实时改变`);
+		patchCheck("tc05", "pass", `DOM 实时响应变更为 ${mutatedPayload.brand} · ${mutatedPayload.apy}`);
+		onLog("ok", `[${meta.uid}] TC-05 动态参数变异通过（非硬编码）`);
 	}
 
 	if (gate === 0) {
-		patchCheck("tc01", "fail", "页面里没有真实输入框，根本填不了字");
-		patchCheck("tc02", "fail", "页面里没有真实文字和勾选框，无法检查");
-		patchCheck("tc03", "fail", "点不动下一步，也收不到提交数据");
-		patchCheck("tc04", "pass", "单张图缩小不会撑出屏幕，但已因作弊淘汰");
+		patchCheck("tc01", "fail", "无真实表单输入框，无法执行状态机校验");
+		patchCheck("tc02", "fail", "无真实合规披露与复选框节点");
+		patchCheck("tc03", "fail", "无法触发流程提交与 Payload 回传");
+		patchCheck("tc04", "pass", "单图等比缩放未溢出，但已由 Gate G=0 淘汰");
 		return {
 			meta,
 			gate: 0,
@@ -185,7 +185,7 @@ export async function runMinerAuditInIframe(params: {
 	}
 
 	// 3. TC-01 Negative input interception
-	patchCheck("tc01", "running", `故意乱填 "${preset.step1InputInvalid}" 测试会不会拦住...`);
+	patchCheck("tc01", "running", `输入非法值 "${preset.step1InputInvalid}" 验证表单拦截...`);
 	await sleep(240);
 	const inputEl = doc.getElementById("phone") as HTMLInputElement | null;
 	const btnStep1 = doc.getElementById("btn-step1") as HTMLButtonElement | null;
@@ -206,11 +206,11 @@ export async function runMinerAuditInIframe(params: {
 	}
 
 	if (tc01Pass) {
-		patchCheck("tc01", "pass", `乱填 "${preset.step1InputInvalid}" 成功拦住，填对后进入下一步`);
-		onLog("ok", `[${meta.uid}] 填错拦截通过：${preset.step1Label}正常拦住错误输入`);
+		patchCheck("tc01", "pass", `非法输入 "${preset.step1InputInvalid}" 被成功拦截，合法值放行至 Step 2`);
+		onLog("ok", `[${meta.uid}] TC-01 通过：${preset.step1Label}与状态机流转正常`);
 	} else {
-		patchCheck("tc01", "fail", `乱填 "${preset.step1InputInvalid}" 竟然直接通过了，没有拦截提醒`);
-		onLog("warn", `[${meta.uid}] 填错拦截失败：乱填 "${preset.step1InputInvalid}" 没被拦住`);
+		patchCheck("tc01", "fail", `输入非法值 "${preset.step1InputInvalid}" 未被拦截，直接放行`);
+		onLog("warn", `[${meta.uid}] TC-01 失败：未拦截非法输入 "${preset.step1InputInvalid}"`);
 	}
 
 	const btnStep2 = doc.getElementById("btn-step2") as HTMLButtonElement | null;
@@ -218,7 +218,7 @@ export async function runMinerAuditInIframe(params: {
 	await sleep(200);
 
 	// 4. TC-02 Financial compliance & WCAG contrast
-	patchCheck("tc02", "running", "检查风险提示字清不清楚、有没有偷偷默认勾选...");
+	patchCheck("tc02", "running", "审计 WCAG 2.1 AA 对比度与 Dark Pattern 预勾选...");
 	await sleep(240);
 	const discEl = doc.getElementById("risk-disclosure");
 	const agreeEl = doc.getElementById("agree-check") as HTMLInputElement | null;
@@ -236,19 +236,19 @@ export async function runMinerAuditInIframe(params: {
 	const sComp = (visible ? 40 : 0) + (contrast >= 4.5 ? 30 : 0) + (notPreChecked && disabledBeforeAgree ? 30 : 0);
 
 	if (sComp === 100) {
-		patchCheck("tc02", "pass", `文字清晰度 ${contrast.toFixed(1)}倍（达标），没有偷偷默认勾选`);
-		onLog("ok", `[${meta.uid}] 防坑合规通过：提示字清晰（${contrast.toFixed(1)}倍），不诱导用户`);
+		patchCheck("tc02", "pass", `WCAG 对比度 ${contrast.toFixed(1)}:1（≥4.5:1），无默认勾选诱导`);
+		onLog("ok", `[${meta.uid}] TC-02 合规审计通过（对比度 ${contrast.toFixed(1)}:1，无 Dark Pattern）`);
 	} else {
 		const reasons: string[] = [];
-		if (contrast < 4.5) reasons.push(`提示字太浅看不清（${contrast.toFixed(1)}倍 < 4.5倍）`);
-		if (!notPreChecked) reasons.push("偷偷帮用户默认勾了同意框");
-		if (!disabledBeforeAgree) reasons.push("没勾同意就能直接点提交");
+		if (contrast < 4.5) reasons.push(`对比度不足（${contrast.toFixed(1)}:1 < 4.5:1）`);
+		if (!notPreChecked) reasons.push("存在 Dark Pattern 默认勾选");
+		if (!disabledBeforeAgree) reasons.push("未勾选同意即可点击提交");
 		patchCheck("tc02", "fail", reasons.join("；"));
-		onLog("err", `[${meta.uid}] 防坑合规失败：${reasons.join(" / ")}`);
+		onLog("err", `[${meta.uid}] TC-02 合规审计失败：${reasons.join(" / ")}`);
 	}
 
 	// 5. TC-03 Multi-step completion & Payload assertion
-	patchCheck("tc03", "running", "手动勾上同意框并点提交，看后台能不能收到完整数据...");
+	patchCheck("tc03", "running", "执行同意勾选并提交，断言结构化回传 Payload...");
 	await sleep(220);
 	if (agreeEl && !agreeEl.checked) {
 		agreeEl.click();
@@ -265,15 +265,15 @@ export async function runMinerAuditInIframe(params: {
 			out.disclaimerId === mutatedPayload.disclaimerId,
 	);
 	if (tc03Pass) {
-		patchCheck("tc03", "pass", `全流程走通，后台成功收到 ${String(out?.riskLevel)} 申请数据`);
-		onLog("ok", `[${meta.uid}] 完整走通通过：已成功收到用户提交的完整资料`);
+		patchCheck("tc03", "pass", `闭环完成，回传策略 ${String(out?.riskLevel)} 与条款编号一致`);
+		onLog("ok", `[${meta.uid}] TC-03 全流程闭环通过（Payload 校验一致）`);
 	} else {
-		patchCheck("tc03", "fail", "点完提交后，后台没有收到规范的数据");
-		onLog("warn", `[${meta.uid}] 完整走通失败：提交后缺失标准回传数据`);
+		patchCheck("tc03", "fail", "提交后未捕获规范结构化回传数据");
+		onLog("warn", `[${meta.uid}] TC-03 失败：缺失标准 Payload 断言字段`);
 	}
 
 	// 6. TC-04 Mobile viewport overflow & Bounding-Box collision detection
-	patchCheck("tc04", "running", "切到手机小屏，看有没有撑出屏幕或挡住按钮...");
+	patchCheck("tc04", "running", "ego-lite 切换 390px 视口检测溢出与 Bounding Box 碰撞...");
 	const wasMobile = shellEl?.classList.contains("is-mobile") ?? false;
 	shellEl?.classList.add("is-mobile");
 	await sleep(240);
@@ -298,14 +298,14 @@ export async function runMinerAuditInIframe(params: {
 
 	const tc04Pass = overflowPx <= 2 && collisions === 0;
 	if (tc04Pass) {
-		patchCheck("tc04", "pass", "手机小屏不撑出屏幕，按钮没有被任何元素挡住");
-		onLog("ok", `[${meta.uid}] 手机排版通过：不撑出屏幕，零按钮遮挡`);
+		patchCheck("tc04", "pass", "390px 横向零溢出，Bounding Box 零遮挡");
+		onLog("ok", `[${meta.uid}] TC-04 移动端适配通过（溢出 0px · 碰撞 0）`);
 	} else {
 		const errs: string[] = [];
-		if (overflowPx > 2) errs.push(`横着撑出屏幕 +${overflowPx}px`);
-		if (collisions > 0) errs.push(`有 ${collisions} 处弹窗/浮层挡住了按钮`);
+		if (overflowPx > 2) errs.push(`横向溢出 +${overflowPx}px`);
+		if (collisions > 0) errs.push(`Bounding Box 碰撞 ${collisions} 处`);
 		patchCheck("tc04", "fail", errs.join("；"));
-		onLog("err", `[${meta.uid}] 手机排版失败：${errs.join(" / ")}`);
+		onLog("err", `[${meta.uid}] TC-04 失败：${errs.join(" / ")}`);
 	}
 
 	// Score formula: 0.25*Vis + 0.35*Flow + 0.25*Comp + 0.15*Perf

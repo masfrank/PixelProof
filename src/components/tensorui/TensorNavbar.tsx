@@ -28,10 +28,10 @@ export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
 	const progressPct = Math.max(0, Math.min(100, ((12 - epochRemain) / 12) * 100));
 
 	const navLinks = [
-		{ href: "#sandbox", label: "现场试玩" },
-		{ href: "#consensus", label: "产数据与分奖" },
-		{ href: "#leaderboard", label: "选手榜" },
-		{ href: "#commercial", label: "商业买单" },
+		{ href: "#sandbox", label: "验证沙盒" },
+		{ href: "#consensus", label: "激励与架构" },
+		{ href: "#leaderboard", label: "Metagraph 榜" },
+		{ href: "#commercial", label: "商业闭环" },
 	];
 
 	return (
@@ -51,7 +51,7 @@ export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
 						</span>
 					</a>
 					<span className="font-mono-num hidden shrink-0 rounded-[6px] border border-white/[0.12] bg-white/[0.04] px-2 py-0.5 text-[12px] text-[#00e5ff] sm:inline-flex">
-						Bittensor 前端数据服务子网
+						Build a Subnet · 数据服务子网
 					</span>
 				</div>
 
@@ -72,7 +72,7 @@ export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
 						className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#94a3b8] transition-colors duration-150 hover:text-[#00e5ff]"
 					>
 						<BookOpen className="size-3.5" aria-hidden="true" />
-						<span>10秒看懂</span>
+						<span>方案与评委速览</span>
 					</button>
 				</nav>
 
@@ -84,12 +84,12 @@ export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
 					>
 						<span className="inline-flex items-center gap-1.5 text-[12px] font-mono-num text-[#cbd5e1]">
 							<span className="size-2 rounded-full bg-[#10b981]" aria-hidden="true" />
-							第 #{blockHeight.toLocaleString("en-US")} 轮
+							Block #{blockHeight.toLocaleString("en-US")}
 						</span>
 						<span className="h-3.5 w-px bg-white/10" aria-hidden="true" />
 						<div className="flex items-center gap-2">
 							<span className="font-mono-num text-[12px] text-[#94a3b8]">
-								每 12 秒验完一轮: <strong className="text-[#00e5ff]">{epochRemain.toFixed(1)}s</strong>
+								Epoch 12s: <strong className="text-[#00e5ff]">{epochRemain.toFixed(1)}s</strong>
 							</span>
 							<span className="h-1.5 w-14 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
 								<span
@@ -106,8 +106,8 @@ export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
 						className="wb-press inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-[#00e5ff]/50 bg-[#00e5ff]/10 px-2.5 py-1.5 text-[12px] font-semibold text-[#00e5ff] transition-colors duration-150 hover:bg-[#00e5ff]/20 sm:px-3.5 sm:py-2 sm:text-[13px]"
 					>
 						<Play className="size-3.5 shrink-0" aria-hidden="true" />
-						<span className="sm:hidden">立即试玩</span>
-						<span className="hidden sm:inline">一键体验验收</span>
+						<span className="sm:hidden">运行验证</span>
+						<span className="hidden sm:inline">运行双引擎验证</span>
 					</button>
 
 					<button
@@ -145,7 +145,7 @@ export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
 							className="flex items-center gap-2 rounded-[6px] px-2.5 py-2 text-left text-[13px] font-medium text-[#00e5ff] hover:bg-white/[0.05]"
 						>
 							<BookOpen className="size-4" />
-							<span>10 秒看懂商业模式与术语</span>
+							<span>方案与评委速览</span>
 						</button>
 					</div>
 				</div>

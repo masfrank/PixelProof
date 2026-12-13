@@ -79,10 +79,10 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 			<section id="commercial" className="border-b border-white/[0.08] py-14 sm:py-16">
 				<div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
 					<div className="font-mono-num text-[12px] font-semibold uppercase tracking-wider text-[#00e5ff]">
-						04 / 数据服务商商业模式 · 谁来买单
+						04 / 商业模式与市场依据 · 数据服务商闭环
 					</div>
 					<h2 className="font-headline mt-1.5 text-2xl font-bold text-[#f8fafc] sm:text-3xl">
-						谁来买单？AI 编程大厂买数据，企业前端直接调 API
+						商业闭环：AI 编程大厂采购可验证数据，企业直连子网 API
 					</h2>
 
 					<div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -91,22 +91,22 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 							<div>
 								<div className="inline-flex items-center gap-2 font-mono-num text-[12px] text-[#10b981]">
 									<Database className="size-4" aria-hidden="true" />
-									<span>核心买单方 1 · Cursor / v0 / 各大模型公司</span>
+									<span>核心买单方 1 · Cursor / v0 / 大模型厂商</span>
 								</div>
 								<h3 className="font-headline mt-2 text-xl font-bold text-[#f8fafc]">
-									海量“设计稿 → 零 Bug 前端代码”评测集与 RLHF 数据
+									稀缺可验证的“设计稿 → 零 Bug 代码”评测集与 RLHF 数据
 								</h3>
 								<p className="mt-2.5 text-[13.5px] leading-relaxed text-[#94a3b8]">
-									我们本质上是一个前端高质量数据服务商：每一轮经 Playwright + Agent 原生 ego-lite 协议实测的数据，自带原图、通过代码和错因日志，直接供应给 Cursor、v0 和大模型公司用来评测和调教 AI（RLHF）。
+									PixelProof 本质是去中心化前端数据服务商平台：每轮由 Playwright + Agent 原生 ego-lite 协议产出的三元组（原始设计稿 + 通过验证的代码 + 失败负样本与诊断日志），直接供应给 Cursor、v0 及基座模型团队用于 Benchmark 评测与强化学习（RLHF）。
 								</p>
 
 								<div className="mt-5 rounded-[10px] border border-white/[0.08] bg-[#07080a] p-4">
-									<div className="font-mono-num text-[12px] text-[#94a3b8]">已验收可直接交付的好数据（设计图 + 零 Bug 代码对）</div>
+									<div className="font-mono-num text-[12px] text-[#94a3b8]">累计沉淀可验证数据样本（设计稿 + 零 Bug 代码 + 诊断日志）</div>
 									<div className="font-mono-num mt-1 text-3xl font-bold text-[#00e5ff]">
 										{datasetCount.toLocaleString("en-US")}
 									</div>
 									<div className="mt-1 font-mono-num text-[12px] text-[#10b981]">
-										+420 份/分钟 · 真实客户采购反哺 TAO 奖金池
+										+420 样本/分钟 · 商业收入反哺子网 τ 激励池
 									</div>
 								</div>
 							</div>
@@ -143,7 +143,7 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 								<div className="flex items-center gap-2">
 									<Terminal className="size-4 text-[#00e5ff]" aria-hidden="true" />
 									<span className="text-[13.5px] font-semibold text-[#f8fafc]">
-										核心买单方 2 · 企业前端团队直接调用子网 API
+										核心买单方 2 · 企业前端团队调用子网生成 API
 									</span>
 								</div>
 
@@ -183,8 +183,8 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 							</pre>
 
 							<div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-[#0b0e14] px-4 py-2.5 font-mono-num text-[12px] text-[#94a3b8]">
-								<span>丢一张设计图进来，Playwright + ego-lite 验完后直接返回高还原度网页</span>
-								<span className="text-[#10b981]">200 OK · 平均 8.6 秒交付</span>
+								<span>输入设计稿与合规约束，经 Playwright + ego-lite 验完后直接交付高还原代码</span>
+								<span className="text-[#10b981]">200 OK · 平均 8.6s 交付</span>
 							</div>
 						</div>
 					</div>
@@ -195,17 +195,17 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 			<footer className="bg-[#050608] py-8">
 				<div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 font-mono-num text-[12px] text-[#94a3b8] sm:px-6 lg:px-8">
 					<div>
-						PixelProof · Bittensor 前端数据服务商子网（Playwright + Agent 原生 ego-lite 协议）· Proof of Intelligence AI Ideathon
+						PixelProof · Bittensor Build a Subnet · 前端数据服务商平台（Playwright + Agent 原生 ego-lite 协议）· Proof of Intelligence: AI Ideathon
 					</div>
 					<div className="flex items-center gap-5">
 						<a href="#sandbox" className="hover:text-[#00e5ff]">
-							现场试玩
+							验证沙盒
 						</a>
 						<a href="#consensus" className="hover:text-[#00e5ff]">
-							怎么分奖
+							激励与架构
 						</a>
 						<button type="button" onClick={onOpenGlossary} className="hover:text-[#00e5ff]">
-							10秒看懂
+							评委速览
 						</button>
 					</div>
 				</div>

@@ -17,7 +17,7 @@ export const BRAND_CONFIG = {
 	name: "PixelProof",
 	shortName: "PixelProof",
 	slug: "pixelproof",
-	tagline: "给一张设计图，AI 写出不出错、能直接用的网页，机器人考官 12 秒自动验收",
+	tagline: "Bittensor 前端数据服务子网：设计稿到零 Bug 前端代码，Playwright + Agent 原生 ego-lite 协议 12 秒客观验证",
 	pageTitleSuffix: "PixelProof",
 	storagePrefix: "wb",
 } as const;

@@ -3,9 +3,9 @@ import { useMemo, useState } from "react";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const SIM_MINERS = [
-	{ name: "1号 优等生", baseScore: 98.7, isGateValid: true },
-	{ name: "2号 普通选手", baseScore: 81.2, isGateValid: true },
-	{ name: "3号 糊弄/翻车", baseScore: 34.5, isGateValid: false },
+	{ name: "UID #14 头部贡献者", baseScore: 98.7, isGateValid: true },
+	{ name: "UID #89 普通贡献者", baseScore: 81.2, isGateValid: true },
+	{ name: "UID #203 作弊/缺陷", baseScore: 34.5, isGateValid: false },
 ];
 
 export function ConsensusLoopSection() {
@@ -41,25 +41,25 @@ export function ConsensusLoopSection() {
 
 	const steps = [
 		{
-			num: "01",
+			num: "01 · Task Dispatch",
 			icon: Cpu,
-			title: "考官发题目",
-			desc: "从真实业务里抽取设计图和要求发给全网 AI，并随机换掉公司名和利率，防止提前背答案。",
-			time: "第 0–1.5 秒",
+			title: "验证者出题与动态变异",
+			desc: "从开源与脱敏业务设计库抽取 Spec 与状态机契约，经 Synapse 广播并注入随机 TC-05 业务变量，阻断提前背题与静态截图伪装。",
+			time: "0–1.5s · Synapse 广播",
 		},
 		{
-			num: "02",
+			num: "02 · Miner Synthesis",
 			icon: Code2,
-			title: "选手抢答交卷",
-			desc: "全球开发者让自己的 AI 写出真网页交上来；先交密封凭证、截止后再交代码，防止抄同行作业。",
-			time: "第 1.5–7.0 秒",
+			title: "贡献者（Miner）竞速交付",
+			desc: "全球贡献者接入多模态前端模型，在超时约束内交付可执行 React/HTML 代码；采用 Commit-Reveal 哈希先行提交，防止抄袭同行输出。",
+			time: "1.5–7.0s · Commit-Reveal",
 		},
 		{
-			num: "03",
+			num: "03 · Sandbox & Yuma",
 			icon: Scale,
-			title: "双引擎验卷 & 分奖金",
-			desc: "Playwright + Agent 原生 ego-lite 协议 12 秒测完外观、按钮、防坑和手机排版，产出好数据的选手拿走大头 TAO 奖金。",
-			time: "第 7.0–12.0 秒 · 结算发奖",
+			title: "双引擎仲裁与 Yuma 激励分配",
+			desc: "Validator 在隔离沙盒运行 Playwright + Agent 原生 ego-lite 协议完成客观评分，通过 Yuma 共识剔除离群评估者，按 Softmax(β=6) 分配 TAO (τ) 权重。",
+			time: "7.0–12.0s · 权重上链",
 		},
 	];
 
@@ -67,13 +67,13 @@ export function ConsensusLoopSection() {
 		<section id="consensus" className="border-b border-white/[0.08] py-14 sm:py-16">
 			<div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
 				<div className="font-mono-num text-[12px] font-semibold uppercase tracking-wider text-[#00e5ff]">
-					02 / 数据生产与分奖机制
+					02 / 机制设计与激励闭环 · 12s Consensus Loop
 				</div>
 				<h2 className="font-headline mt-1.5 text-2xl font-bold text-[#f8fafc] sm:text-3xl">
-					12 秒一轮：零 Bug 数据怎么产出来、奖金怎么分？
+					机制设计者 · 贡献者 · 验证者：12 秒客观共识与反作弊闭环
 				</h2>
 				<p className="mt-1.5 max-w-3xl text-[14px] text-[#94a3b8]">
-					不仅比“像不像原图”，还用 Playwright + Agent 原生 ego-lite 协议实测交互和合规，把作弊和坏代码彻底挡在门外。
+					完整对应子网核心角色分工与博弈防御：Commit-Reveal 防抄袭、TC-05 动态变异防贴图、Yuma 共识与 Softmax 权重分配防评估者偷懒或串谋。
 				</p>
 
 				{/* 3 Horizontal Bento Flow Cards */}
@@ -88,7 +88,7 @@ export function ConsensusLoopSection() {
 								<div>
 									<div className="flex items-center justify-between">
 										<span className="font-mono-num text-[12px] font-semibold text-[#00e5ff]">
-											{st.num} · 机制闭环
+											{st.num}
 										</span>
 										<Icon className="size-4 text-[#00e5ff]" aria-hidden="true" />
 									</div>
@@ -116,20 +116,20 @@ export function ConsensusLoopSection() {
 				<div className="mt-8 grid grid-cols-1 gap-6 rounded-[12px] border border-white/[0.08] bg-[#0d1016] p-5 lg:grid-cols-12">
 					<div className="space-y-4 lg:col-span-6">
 						<div>
-							<div className="font-mono-num text-[12px] text-[#00e5ff]">交互式分奖模拟器</div>
+							<div className="font-mono-num text-[12px] text-[#00e5ff]">激励分配模拟器（Softmax + Anti-Cheat Gate）</div>
 							<h3 className="font-headline mt-1 text-lg font-bold text-[#f8fafc]">
-								拖动滑块，看奖金怎么向“产出好数据的优等生”倾斜
+								调节参数，验证“高质量数据溢价”与“作弊零收益”博弈防御
 							</h3>
 						</div>
 
 						<div className="rounded-[8px] border border-white/[0.08] bg-[#07080a] p-3 font-mono-num text-[12px] text-[#cbd5e1]">
-							总分 = 防作弊开关 × (长得像 25% + 能点通 35% + 防坑清晰 25% + 打开快 15%)
+							S = Gate(0/1) × (0.25·视觉 SSIM + 0.35·交互状态机 + 0.25·金融合规 + 0.15·性能) × τ_speed
 						</div>
 
 						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 							<div>
 								<div className="flex justify-between text-[12.5px] text-[#cbd5e1]">
-									<label htmlFor="sim-beta">拉开第一名奖金优势</label>
+									<label htmlFor="sim-beta">Softmax 锐度系数 β</label>
 									<span className="font-mono-num font-bold text-[#00e5ff]">{beta}</span>
 								</div>
 								<input
@@ -145,7 +145,7 @@ export function ConsensusLoopSection() {
 
 							<div>
 								<div className="flex justify-between text-[12.5px] text-[#cbd5e1]">
-									<label htmlFor="sim-threshold">最低及格分</label>
+									<label htmlFor="sim-threshold">最低激励阈值 (S ≥ T)</label>
 									<span className="font-mono-num font-bold text-[#10b981]">{threshold} 分</span>
 								</div>
 								<input
@@ -162,9 +162,9 @@ export function ConsensusLoopSection() {
 
 							<div>
 								<div className="flex justify-between text-[12.5px] text-[#cbd5e1]">
-									<label htmlFor="sim-latency">1号选手交卷速度</label>
+									<label htmlFor="sim-latency">UID #14 交付延迟 (τ 衰减)</label>
 									<span className="font-mono-num font-bold text-[#f8fafc]">
-										{latencySec}秒 (系数 {tauFactor.toFixed(2)})
+										{latencySec}s (τ={tauFactor.toFixed(2)})
 									</span>
 								</div>
 								<input
@@ -179,7 +179,7 @@ export function ConsensusLoopSection() {
 							</div>
 
 							<div className="flex items-center justify-between rounded-[8px] border border-white/[0.08] bg-[#07080a] px-3 py-2">
-								<span className="text-[12.5px] text-[#cbd5e1]">防作弊拦截开关</span>
+								<span className="text-[12.5px] text-[#cbd5e1]">Gate G∈&#123;0,1&#125; 反作弊门控</span>
 								<button
 									type="button"
 									onClick={() => setCheatGateOn((v) => !v)}
@@ -189,7 +189,7 @@ export function ConsensusLoopSection() {
 											: "bg-[#f43f5e]/15 text-[#fda4af]"
 									}`}
 								>
-									{cheatGateOn ? "开启（作弊=0元）" : "关闭（演示漏洞）"}
+									{cheatGateOn ? "开启（作弊权重=0）" : "关闭（演示无防御漏洞）"}
 								</button>
 							</div>
 						</div>
@@ -198,8 +198,8 @@ export function ConsensusLoopSection() {
 					{/* Right 6 cols: Live TAO Distribution BarChart */}
 					<div className="flex flex-col justify-between rounded-[10px] border border-white/[0.08] bg-[#07080a] p-4 lg:col-span-6">
 						<div className="mb-2 flex items-center justify-between font-mono-num text-[12px] text-[#94a3b8]">
-							<span>本轮 TAO (τ) 激励实时分账比例</span>
-							<span className="text-[#10b981]">总和 = 100%</span>
+							<span>本轮 Yuma 共识 TAO (τ) 权重分配</span>
+							<span className="text-[#10b981]">Σ Weights = 100%</span>
 						</div>
 
 						<div className="h-[195px] w-full">

@@ -27,18 +27,18 @@ export function LeaderboardSection() {
 				<div className="flex flex-wrap items-end justify-between gap-4">
 					<div>
 						<div className="font-mono-num text-[12px] font-semibold uppercase tracking-wider text-[#00e5ff]">
-							03 / 实时选手榜 · 谁产出最好，谁赚最多
+							03 / Subnet Metagraph · 开放竞争实时排行
 						</div>
 						<h2 className="font-headline mt-1.5 text-2xl font-bold text-[#f8fafc] sm:text-3xl">
-							数据贡献榜：谁交的零 Bug 网页最稳，谁赚的 TAO 最多
+							子网 Metagraph 贡献者榜：客观质量决定 TAO (τ) 排放
 						</h2>
 					</div>
 
 					<div className="inline-flex rounded-[8px] border border-white/[0.08] bg-[#0d1016] p-1">
 						{[
-							{ id: "all" as const, label: "全部选手" },
-							{ id: "ssim" as const, label: "最像设计图" },
-							{ id: "streak" as const, label: "连续零出错" },
+							{ id: "all" as const, label: "全部贡献者" },
+							{ id: "ssim" as const, label: "视觉还原优先" },
+							{ id: "streak" as const, label: "连续零 Bug" },
 						].map((tab) => (
 							<button
 								key={tab.id}
@@ -58,14 +58,14 @@ export function LeaderboardSection() {
 					<table className="w-full min-w-[820px] border-collapse text-left text-[13px]">
 						<thead>
 							<tr className="border-b border-white/[0.08] bg-[#0a0c10] font-mono-num text-[12px] text-[#94a3b8]">
-								<th className="px-4 py-3 font-medium">排名</th>
-								<th className="px-4 py-3 font-medium">选手编号</th>
-								<th className="px-4 py-3 font-medium">收款地址</th>
-								<th className="px-4 py-3 font-medium">背后 AI 方案</th>
-								<th className="px-4 py-3 font-medium">像原图程度</th>
-								<th className="px-4 py-3 font-medium">测试通过率</th>
-								<th className="px-4 py-3 font-medium">奖金占比</th>
-								<th className="px-4 py-3 text-right font-medium">每日奖金 (TAO)</th>
+								<th className="px-4 py-3 font-medium">Rank</th>
+								<th className="px-4 py-3 font-medium">UID</th>
+								<th className="px-4 py-3 font-medium">Hotkey</th>
+								<th className="px-4 py-3 font-medium">模型与架构</th>
+								<th className="px-4 py-3 font-medium">SSIM 还原度</th>
+								<th className="px-4 py-3 font-medium">沙盒通过率</th>
+								<th className="px-4 py-3 font-medium">Incentive 权重</th>
+								<th className="px-4 py-3 text-right font-medium">日释放 (Daily τ)</th>
 							</tr>
 						</thead>
 						<tbody className="divide-y divide-white/[0.06] font-mono-num">
