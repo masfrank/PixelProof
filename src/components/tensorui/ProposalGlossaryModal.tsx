@@ -8,28 +8,28 @@ interface ProposalGlossaryModalProps {
 
 const GLOSSARY_ITEMS = [
 	{
-		term: "机制设计者 / 贡献者（Miner）/ 验证者（Validator）",
-		plain: "制定比赛规则的人 / 抢答写网页代码的 AI 选手 / 负责跑测试打分的自动考官",
+		term: "我们到底是卖什么的？",
+		plain: "卖两样东西：① 卖给 Cursor / v0 / 大模型公司的“设计稿→零 Bug 代码”评测集与 RLHF 纠错数据；② 企业前端直接调 API 生成高还原页面",
 	},
 	{
-		term: "Playwright 沙盒 / DOM / Bounding Box",
-		plain: "后台自动点按钮、填表单的无头浏览器 / 网页里的真实按钮与输入框 / 检查按钮有没有互相重叠遮挡",
+		term: "Playwright + Agent 原生 ego-lite 协议",
+		plain: "双重自动考官：Playwright 负责自动跑代码校验，ego-lite 像真人一样真点按钮、键盘输入、切手机屏并截图对比",
 	},
 	{
-		term: "SSIM / CLIP / Lighthouse",
-		plain: "比对网页截图和原设计稿长得有多像 / 网页加载速度与性能体检分",
+		term: "Miner（矿工）/ Validator（验证者）",
+		plain: "全球派 AI 抢答写网页、赚 TAO 的开发者 / 跑双引擎帮客户打分淘汰作弊的自动考官",
 	},
 	{
-		term: "WCAG 2.1 AA / Dark Pattern",
-		plain: "规定风险提示文字必须够清晰能看清的标准（对比度 ≥ 4.5:1）/ 诱导用户误点的“默认勾选”套路",
+		term: "SSIM / CLIP / DOM / Bounding Box",
+		plain: "看长得像不像原图 / 检查是不是真按钮而不是死图片 / 检查手机小屏有没有弹窗挡住按钮",
 	},
 	{
-		term: "Yuma 共识 / VTrust / Tempo / dTAO",
-		plain: "链上多数考官核对后的公平分奖规则 / 考官信誉分 / 每 12 分钟一轮的结算周期 / 子网独立代币市场",
+		term: "WCAG 清晰度 & 防 Dark Pattern",
+		plain: "保证风险提示字够清楚（对比度 ≥ 4.5倍），且不允许偷偷帮用户默认勾“同意协议”",
 	},
 	{
-		term: "Commit-Reveal / RLHF",
-		plain: "先交代码指纹、截止后再公开源码（防同行抄作业）/ 用来教 AI 大模型少写前端 Bug 的高质量纠错数据",
+		term: "Yuma 共识 / TAO（τ）/ RLHF",
+		plain: "链上多数考官核对后的公平分奖规则 / Bittensor 奖金代币 / 用来把 AI 调教得少写前端 Bug 的训练数据",
 	},
 ];
 
@@ -76,7 +76,7 @@ export function ProposalGlossaryModal({ open, onClose }: ProposalGlossaryModalPr
 				<div className="flex items-center gap-2.5">
 					<BookOpen className="size-4 text-[#00e5ff]" aria-hidden="true" />
 					<h2 id="glossary-title" className="font-headline text-base font-bold text-[#f8fafc]">
-						PixelProof — 30 秒大白话速览 & 官方术语对照表
+						PixelProof — 10 秒大白话看懂我们的数据服务平台
 					</h2>
 				</div>
 				<button
@@ -92,34 +92,31 @@ export function ProposalGlossaryModal({ open, onClose }: ProposalGlossaryModalPr
 			<div className="max-h-[75vh] space-y-5 overflow-y-auto p-5">
 				<div className="rounded-[10px] border border-[#00e5ff]/25 bg-[#00e5ff]/[0.06] p-4">
 					<div className="font-mono-num text-[12px] font-semibold text-[#00e5ff]">
-						非币圈 / 非技术评委 30 秒看懂我们在做什么
+						一句话讲透：我们是 Bittensor 上的“零 Bug 前端数据服务商平台”
 					</div>
 					<ul className="mt-2.5 space-y-2 text-[13px] leading-relaxed text-[#e2e8f0]">
 						<li>
-							<strong>1. 什么是 Bittensor 子网？</strong> 一个专门做“网页生成与自动验收”的去中心化 AI 众包市场。
+							<strong>1. 谁来干活？</strong> 全球开发者接上自己的 AI，收到设计图后抢答写出能上线的网页。
 						</li>
 						<li>
-							<strong>2. 谁干活（Miner）？</strong> 全球开发者接入自己的 AI 模型，收到设计图和业务要求后抢答写前端代码。
+							<strong>2. 谁来验收？</strong> 我们用 <code className="text-[#00e5ff]">Playwright + Agent 原生 ego-lite 协议</code>{" "}
+							12 秒自动点一遍、填错号、切手机屏，淘汰拿死图片糊弄的作弊 AI。
 						</li>
 						<li>
-							<strong>3. 谁打分（Validator）？</strong> 不用人肉眼看，后台 <code className="text-[#00e5ff]">Playwright</code>{" "}
-							浏览器 12 秒自动跑完四项检查：长得像不像（SSIM）、按钮能不能点通（DOM + 防碰撞）、金融合不合规（WCAG + 防诱导）、加载快不快（Lighthouse）。
-						</li>
-						<li>
-							<strong>4. 怎么发工资（TAO）？</strong> 链上考官按客观分数通过 Yuma 共识分 <code className="text-[#00e5ff]">τ</code>{" "}
-							奖励，贴图糊弄或写死文案直接 0 分淘汰。
+							<strong>3. 谁来买单？</strong>{" "}
+							<strong>AI 编程工具厂商（Cursor、v0、大模型公司）</strong>买高质量“设计稿→零 Bug 代码”评测集与 RLHF 数据；<strong>企业前端团队</strong>也可直接调 API 生成页面。
 						</li>
 					</ul>
 				</div>
 
 				<div>
-					<h3 className="mb-2.5 text-[13px] font-semibold text-[#cbd5e1]">官方指南与币圈核心关键词对照</h3>
+					<h3 className="mb-2.5 text-[13px] font-semibold text-[#cbd5e1]">常见关键词大白话对照</h3>
 					<div className="overflow-hidden rounded-[8px] border border-white/[0.08]">
 						<table className="w-full border-collapse text-left text-[12.5px]">
 							<thead>
 								<tr className="border-b border-white/[0.08] bg-white/[0.03] text-[#94a3b8]">
-									<th className="px-3.5 py-2.5 font-medium">官方与行业关键词</th>
-									<th className="px-3.5 py-2.5 font-medium">大白话含义</th>
+									<th className="px-3.5 py-2.5 font-medium">术语</th>
+									<th className="px-3.5 py-2.5 font-medium">大白话意思</th>
 								</tr>
 							</thead>
 							<tbody className="divide-y divide-white/[0.06]">
@@ -142,7 +139,7 @@ export function ProposalGlossaryModal({ open, onClose }: ProposalGlossaryModalPr
 					onClick={onClose}
 					className="rounded-[6px] bg-[#00e5ff] px-3.5 py-1.5 text-[12px] font-semibold text-[#041216] hover:bg-[#38efff]"
 				>
-					知道了，返回演示
+					知道了，返回试玩
 				</button>
 			</div>
 		</dialog>

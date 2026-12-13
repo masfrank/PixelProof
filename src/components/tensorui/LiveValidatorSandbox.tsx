@@ -57,9 +57,9 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 	const [logs, setLogs] = useState<AuditLogEntry[]>([
 		{
 			id: 1,
-			timestamp: "15:40:00",
+			timestamp: "16:50:00",
 			level: "info",
-			message: "Playwright 沙盒已就绪。先点「随机变异参数（抓贴图）」观察谁是假贴图，再点「一键运行验证者全自动评测」。",
+			message: "Playwright + Agent 原生 ego-lite 协议双引擎已就绪。可先点「随机换公司名和利率」抓假贴图，再点「一键启动双引擎自动验收」。",
 		},
 	]);
 
@@ -223,17 +223,17 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 				<div className="flex flex-wrap items-end justify-between gap-4">
 					<div>
 						<div className="font-mono-num text-[12px] font-semibold uppercase tracking-wider text-[#00e5ff]">
-							01 / 实时沙盒演示 · LIVE VALIDATOR SANDBOX
+							01 / 现场演示 · 高质量数据是怎么筛出来的
 						</div>
 						<h2 className="font-headline mt-1.5 text-2xl font-bold text-[#f8fafc] sm:text-3xl">
-							实时验收沙盒：看看谁干得好、谁在作弊
+							现场试玩：看 3 个 AI 交卷，如何只留下“零 Bug 好数据”
 						</h2>
 						<p className="mt-1.5 text-[14px] text-[#94a3b8]">
-							直接运行真实浏览器 DOM 检验——贴图假页面会被一票否决（Gate G=0），手机端溢出与按钮遮挡无所遁形。
+							用 Playwright 自动化脚本 + Agent 原生 ego-lite 协议模拟真实用户操作，自动填错号、切手机屏、抓出拿死图片糊弄的作弊 AI。
 						</p>
 					</div>
 					<span className="font-mono-num rounded-[6px] border border-white/[0.1] bg-[#0d1016] px-3 py-1.5 text-[12px] text-[#94a3b8]">
-						沙盒环境：Headless Playwright · 1440×900 &amp; 390×844
+						双引擎验证：Playwright + Agent 原生 ego-lite 协议
 					</span>
 				</div>
 
@@ -241,10 +241,10 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 				<div className="mt-8">
 					<div className="mb-3 flex items-center justify-between">
 						<span className="font-mono-num text-[12px] font-semibold text-[#cbd5e1]">
-							第一步 · 选一个真实页面题目
+							第一步 · 选一个常见网页案例
 						</span>
 						<div className="flex flex-wrap items-center gap-2 font-mono-num text-[12px] text-[#94a3b8]">
-							<span>当前注入变量:</span>
+							<span>当前随机题目词:</span>
 							<span className="rounded bg-[#0d1016] px-2 py-0.5 text-[#f59e0b] border border-white/[0.08]">
 								{payload.brand}
 							</span>
@@ -308,7 +308,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 								}`}
 							>
 								<Monitor className="size-3.5" aria-hidden="true" />
-								桌面 1440px
+								电脑屏幕
 							</button>
 							<button
 								type="button"
@@ -318,7 +318,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 								}`}
 							>
 								<Smartphone className="size-3.5" aria-hidden="true" />
-								手机 390px
+								手机屏幕
 							</button>
 						</div>
 
@@ -341,7 +341,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 									badMode === "cheat" ? "bg-[#f43f5e]/20 text-[#fda4af]" : "text-[#94a3b8] hover:text-[#f8fafc]"
 								}`}
 							>
-								UID #203: 贴图作弊
+								3号选手：拿图片糊弄
 							</button>
 							<button
 								type="button"
@@ -360,7 +360,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 									badMode === "buggy" ? "bg-[#f43f5e]/20 text-[#fda4af]" : "text-[#94a3b8] hover:text-[#f8fafc]"
 								}`}
 							>
-								UID #203: AI 翻车遮挡
+								3号选手：按钮被挡+填错不拦
 							</button>
 						</div>
 					</div>
@@ -373,7 +373,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 							className="wb-press inline-flex items-center gap-1.5 rounded-[7px] border border-[#f59e0b]/45 bg-[#f59e0b]/10 px-3 py-2 text-[12.5px] font-semibold text-[#fcd34d] transition-colors hover:bg-[#f59e0b]/20 disabled:opacity-50"
 						>
 							<Shuffle className="size-3.5" aria-hidden="true" />
-							<span>随机变异参数（抓贴图）</span>
+							<span>随机换公司名和利率（抓假网页）</span>
 						</button>
 
 						<button
@@ -381,7 +381,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 							disabled={isAuditing}
 							onClick={() => {
 								resetSandboxes(DEFAULT_PAYLOAD);
-								appendLog("info", "已重置 3 个矿工沙盒到初始状态。");
+								appendLog("info", "已重置 3 位选手的测试沙盒。");
 							}}
 							className="inline-flex items-center gap-1.5 rounded-[7px] border border-white/[0.12] px-3 py-2 text-[12.5px] font-medium text-[#cbd5e1] hover:bg-white/[0.06] disabled:opacity-50"
 						>
@@ -400,7 +400,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 							) : (
 								<Play className="size-3.5 fill-current" aria-hidden="true" />
 							)}
-							<span>{isAuditing ? "沙盒自动评测中..." : "一键运行验证者全自动评测"}</span>
+							<span>{isAuditing ? "Playwright + ego-lite 验收中..." : "一键启动双引擎自动验收"}</span>
 						</button>
 					</div>
 				</div>
@@ -409,7 +409,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 				<div className="mt-6">
 					<div className="mb-3 flex items-center justify-between">
 						<span className="font-mono-num text-[12px] font-semibold text-[#cbd5e1]">
-							第二步 · 3 个矿工（Miner）同时交卷对比（点击任意卡片查看下方体检单）
+							第二步 · 3 个 AI 选手同时交卷对比（点任意卡片查看体检单）
 						</span>
 					</div>
 
@@ -497,9 +497,9 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 
 									{/* Card Footer Summary */}
 									<div className="flex items-center justify-between border-t border-white/[0.08] px-4 py-2.5 font-mono-num text-[12px] text-[#94a3b8]">
-										<span>SSIM: {res ? `${res.ssimRaw.toFixed(1)}%` : "--"}</span>
+										<span>像原图: {res ? `${res.ssimRaw.toFixed(1)}%` : "--"}</span>
 										<span>
-											碰撞: {res ? `${res.collisions} · 溢出: ${res.overflowPx}px` : "--"}
+											按钮被挡: {res ? `${res.collisions} · 撑出屏幕: ${res.overflowPx}px` : "--"}
 										</span>
 									</div>
 								</article>
@@ -515,7 +515,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 						<div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
 							<div>
 								<span className="font-mono-num text-[12px] text-[#00e5ff]">
-									第三步 · 考官（Validator）自动打分体检单
+									第三步 · 考官详细体检单（Playwright + Agent 原生 ego-lite 协议）
 								</span>
 								<h3 className="font-headline mt-0.5 text-base font-bold text-[#f8fafc]">
 									{selectedMeta.uid} · {selectedMeta.name}（{selectedMeta.modelStack}）
@@ -531,7 +531,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 									}`}
 								>
 									<Eye className="size-3.5" aria-hidden="true" />
-									像素对比热力图 (SSIM)
+									看像不像原图
 								</button>
 								<button
 									type="button"
@@ -541,7 +541,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 									}`}
 								>
 									<ShieldAlert className="size-3.5" aria-hidden="true" />
-									元素碰撞检测 (DOM)
+									看手机有没有挡住
 								</button>
 							</div>
 						</div>
@@ -551,7 +551,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 							<div className="space-y-3">
 								<div>
 									<div className="flex justify-between text-[12.5px]">
-										<span className="text-[#cbd5e1]">长得像不像（SSIM / CLIP）</span>
+										<span className="text-[#cbd5e1]">长得像不像原图（SSIM / CLIP）</span>
 										<span className="font-mono-num font-semibold text-[#10b981]">
 											{selectedResult ? `${selectedResult.ssimRaw.toFixed(1)}%` : "待测"}
 										</span>
@@ -566,7 +566,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 
 								<div>
 									<div className="flex justify-between text-[12.5px]">
-										<span className="text-[#cbd5e1]">合不合规（WCAG + 防暗黑诱导）</span>
+										<span className="text-[#cbd5e1]">防坑合规过不过关（字清楚 + 不偷偷勾选）</span>
 										<span className="font-mono-num font-semibold text-[#00e5ff]">
 											{selectedResult ? `${selectedResult.sComp.toFixed(0)}%` : "待测"}
 										</span>
@@ -581,16 +581,16 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 
 								<div className="grid grid-cols-2 gap-2.5 pt-1">
 									<div className="rounded-[8px] border border-white/[0.08] bg-[#07080a] p-2.5">
-										<div className="text-[12px] text-[#94a3b8]">首屏加载速度 (Lighthouse)</div>
+										<div className="text-[12px] text-[#94a3b8]">网页打开速度</div>
 										<div className="font-mono-num mt-0.5 text-sm font-bold text-[#f8fafc]">
-											{selectedResult ? `FCP ${selectedResult.fcpSeconds.toFixed(1)}s` : "待测"}
+											{selectedResult ? `${selectedResult.fcpSeconds.toFixed(1)} 秒打开` : "待测"}
 										</div>
 									</div>
 									<div className="rounded-[8px] border border-white/[0.08] bg-[#07080a] p-2.5">
-										<div className="text-[12px] text-[#94a3b8]">DOM 节点 & 碰撞</div>
+										<div className="text-[12px] text-[#94a3b8]">手机遮挡与零件数</div>
 										<div className="font-mono-num mt-0.5 text-sm font-bold text-[#f8fafc]">
 											{selectedResult
-												? `${selectedResult.domNodes} 节点 · ${selectedResult.collisions} 碰撞`
+												? `${selectedResult.domNodes} 个 · ${selectedResult.collisions} 处挡住`
 												: "待测"}
 										</div>
 									</div>
@@ -602,15 +602,15 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 								<div className="flex items-center justify-between font-mono-num text-[12px] text-[#94a3b8]">
 									<span>
 										{diagMode === "heatmap"
-											? "像素对比体检 (SSIM / CLIP)"
-											: "元素碰撞检测 (DOM Bounding Box)"}
+											? "外观还原检查（像不像原图）"
+											: "手机排版与防遮挡检查（ego-lite 实测）"}
 									</span>
 									<span className={selectedResult?.gate === 0 ? "text-[#f43f5e]" : "text-[#10b981]"}>
 										{selectedResult
 											? selectedResult.gate === 1
-												? "门控通过 G=1"
-												: "作弊拦截 G=0"
-											: "待评测"}
+												? "真网页通过"
+												: "抓到假图淘汰"
+											: "待检查"}
 									</span>
 								</div>
 
@@ -619,13 +619,13 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 									{diagMode === "heatmap" ? (
 										<>
 											<div>
-												<div className="text-[#64748b]">像素 SSIM</div>
+												<div className="text-[#64748b]">像素还原</div>
 												<div className="font-semibold text-[#10b981]">
 													{selectedResult ? `${selectedResult.ssimRaw.toFixed(1)}%` : "--"}
 												</div>
 											</div>
 											<div>
-												<div className="text-[#64748b]">语义 CLIP</div>
+												<div className="text-[#64748b]">风格匹配</div>
 												<div className="font-semibold text-[#00e5ff]">
 													{selectedResult ? `${selectedResult.clipRaw.toFixed(1)}%` : "--"}
 												</div>
@@ -640,13 +640,13 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 									) : (
 										<>
 											<div>
-												<div className="text-[#64748b]">DOM 节点</div>
+												<div className="text-[#64748b]">网页零件</div>
 												<div className="font-semibold text-[#f8fafc]">
 													{selectedResult ? `${selectedResult.domNodes} 个` : "--"}
 												</div>
 											</div>
 											<div>
-												<div className="text-[#64748b]">390px 溢出</div>
+												<div className="text-[#64748b]">手机撑出</div>
 												<div
 													className={`font-semibold ${
 														selectedResult && selectedResult.overflowPx > 2 ? "text-[#f43f5e]" : "text-[#10b981]"
@@ -656,7 +656,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 												</div>
 											</div>
 											<div>
-												<div className="text-[#64748b]">元素碰撞</div>
+												<div className="text-[#64748b]">按钮被挡</div>
 												<div
 													className={`font-semibold ${
 														selectedResult && selectedResult.collisions > 0 ? "text-[#f43f5e]" : "text-[#10b981]"
@@ -716,7 +716,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 						<div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0b0e14] px-4 py-3">
 							<div className="flex items-center gap-2 font-mono-num text-[12px] font-semibold text-[#e2e8f0]">
 								<Terminal className="size-3.5 text-[#00e5ff]" aria-hidden="true" />
-								<span>Validator 沙盒实时审计日志</span>
+								<span>Playwright + ego-lite 实时操作记录</span>
 							</div>
 							<button
 								type="button"

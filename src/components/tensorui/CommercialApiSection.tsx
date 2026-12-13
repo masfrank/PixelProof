@@ -20,6 +20,7 @@ const SNIPPETS: Record<CodeLang, string> = {
   -d '{
     "figma_url": "https://figma.com/file/fin_onboarding_v4",
     "domain": "financial_onboarding",
+    "verifier": ["playwright", "ego-lite"],
     "compliance": ["wcag_aa_4_5", "no_dark_pattern"],
     "timeout_sec": 12
   }'`,
@@ -31,6 +32,7 @@ res = requests.post(
     json={
         "figma_url": "https://figma.com/file/fin_onboarding_v4",
         "domain": "financial_onboarding",
+        "verifier": ["playwright", "ego-lite"],
         "compliance": ["wcag_aa_4_5", "no_dark_pattern"],
         "timeout_sec": 12,
     },
@@ -46,6 +48,7 @@ print(res.json()["verified_react_code"])`,
   body: JSON.stringify({
     figma_url: "https://figma.com/file/fin_onboarding_v4",
     domain: "financial_onboarding",
+    verifier: ["playwright", "ego-lite"],
     compliance: ["wcag_aa_4_5", "no_dark_pattern"],
     timeout_sec: 12,
   }),
@@ -76,34 +79,34 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 			<section id="commercial" className="border-b border-white/[0.08] py-14 sm:py-16">
 				<div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
 					<div className="font-mono-num text-[12px] font-semibold uppercase tracking-wider text-[#00e5ff]">
-						04 / 商业买单与 API 接入 · COMMERCIAL VALUE
+						04 / 数据服务商商业模式 · 谁来买单
 					</div>
 					<h2 className="font-headline mt-1.5 text-2xl font-bold text-[#f8fafc] sm:text-3xl">
-						谁来买单？真实商业价值与一行接入
+						谁来买单？AI 编程大厂买数据，企业前端直接调 API
 					</h2>
 
 					<div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-						{/* Left Card: RLHF Dataset Flywheel */}
-						<div className="flex flex-col justify-between rounded-[12px] border border-white/[0.08] bg-[#0d1016] p-6 lg:col-span-5">
+						{/* Left Card: Data Service Platform for AI Coding Labs */}
+						<div className="flex flex-col justify-between rounded-[12px] border border-[#00e5ff]/30 bg-[#0d1016] p-6 lg:col-span-5">
 							<div>
 								<div className="inline-flex items-center gap-2 font-mono-num text-[12px] text-[#10b981]">
 									<Database className="size-4" aria-hidden="true" />
-									<span>大模型与 AI 编程工具 · 买高质量训练数据</span>
+									<span>核心买单方 1 · Cursor / v0 / 各大模型公司</span>
 								</div>
 								<h3 className="font-headline mt-2 text-xl font-bold text-[#f8fafc]">
-									RLHF 评测与零 Bug 前端训练数据集飞轮
+									海量“设计稿 → 零 Bug 前端代码”评测集与 RLHF 数据
 								</h3>
 								<p className="mt-2.5 text-[13.5px] leading-relaxed text-[#94a3b8]">
-									每 12 秒一轮产出的验证样本，都经过 Playwright 沙盒与金融合规审计。Cursor、v0 及基座模型厂商直接采购这些“设计稿 + 零 Bug 代码 + 报错归因”数据，用来微调模型减少前端 Bug。
+									我们本质上是一个前端高质量数据服务商：每一轮经 Playwright + Agent 原生 ego-lite 协议实测的数据，自带原图、通过代码和错因日志，直接供应给 Cursor、v0 和大模型公司用来评测和调教 AI（RLHF）。
 								</p>
 
 								<div className="mt-5 rounded-[10px] border border-white/[0.08] bg-[#07080a] p-4">
-									<div className="font-mono-num text-[12px] text-[#94a3b8]">已验收可交易样本（设计稿 + 合规代码对）</div>
+									<div className="font-mono-num text-[12px] text-[#94a3b8]">已验收可直接交付的好数据（设计图 + 零 Bug 代码对）</div>
 									<div className="font-mono-num mt-1 text-3xl font-bold text-[#00e5ff]">
 										{datasetCount.toLocaleString("en-US")}
 									</div>
 									<div className="mt-1 font-mono-num text-[12px] text-[#10b981]">
-										+420 组/分钟 · 真实外部收入反哺 dTAO Alpha 池
+										+420 份/分钟 · 真实客户采购反哺 TAO 奖金池
 									</div>
 								</div>
 							</div>
@@ -140,7 +143,7 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 								<div className="flex items-center gap-2">
 									<Terminal className="size-4 text-[#00e5ff]" aria-hidden="true" />
 									<span className="text-[13.5px] font-semibold text-[#f8fafc]">
-										金融与产品团队 · 一行 API 直接生成合规网页
+										核心买单方 2 · 企业前端团队直接调用子网 API
 									</span>
 								</div>
 
@@ -180,8 +183,8 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 							</pre>
 
 							<div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-[#0b0e14] px-4 py-2.5 font-mono-num text-[12px] text-[#94a3b8]">
-								<span>POST /v1/synthesize · 自动附带 Playwright 合规体检报告</span>
-								<span className="text-[#10b981]">200 OK · 平均返回 8.6s</span>
+								<span>丢一张设计图进来，Playwright + ego-lite 验完后直接返回高还原度网页</span>
+								<span className="text-[#10b981]">200 OK · 平均 8.6 秒交付</span>
 							</div>
 						</div>
 					</div>
@@ -192,17 +195,17 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 			<footer className="bg-[#050608] py-8">
 				<div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 font-mono-num text-[12px] text-[#94a3b8] sm:px-6 lg:px-8">
 					<div>
-						Bittensor 网络：Finney / Testnet · PixelProof（赛道一：构建子网 Build a Subnet）· Proof of Intelligence AI Ideathon
+						PixelProof · Bittensor 前端数据服务商子网（Playwright + Agent 原生 ego-lite 协议）· Proof of Intelligence AI Ideathon
 					</div>
 					<div className="flex items-center gap-5">
 						<a href="#sandbox" className="hover:text-[#00e5ff]">
-							实时沙盒
+							现场试玩
 						</a>
 						<a href="#consensus" className="hover:text-[#00e5ff]">
-							激励公式
+							怎么分奖
 						</a>
 						<button type="button" onClick={onOpenGlossary} className="hover:text-[#00e5ff]">
-							30秒速览与术语表
+							10秒看懂
 						</button>
 					</div>
 				</div>

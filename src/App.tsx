@@ -22,7 +22,7 @@ const NotFound = lazy(ROUTE_LOADERS.notFound);
 
 function titleForPath(pathname: string): string {
 	const suffix = BRAND_CONFIG.pageTitleSuffix;
-	if (pathname === "/") return `${suffix} — Bittensor 设计稿转零 Bug 网页与金融合规自动验收子网`;
+	if (pathname === "/") return `${suffix} — 给一张设计图，AI 写出不出错、能直接用的网页`;
 	if (pathname === "/login") return `登录 | ${suffix}`;
 	if (pathname === "/workbench") return `运营总览 | ${suffix}`;
 	if (pathname.startsWith("/entities/")) return `节点详情 | ${suffix}`;
