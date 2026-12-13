@@ -35,15 +35,28 @@ const GLOSSARY_ITEMS = [
 
 export function ProposalGlossaryModal({ open, onClose }: ProposalGlossaryModalProps) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
+	const lastTriggerRef = useRef<HTMLElement | null>(null);
 
 	useEffect(() => {
 		const dialog = dialogRef.current;
 		if (!dialog) return;
+
 		if (open && !dialog.open) {
+			lastTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+			const prevOverflow = document.body.style.overflow;
+			document.body.style.overflow = "hidden";
 			dialog.showModal();
-		} else if (!open && dialog.open) {
-			dialog.close();
+			return () => {
+				document.body.style.overflow = prevOverflow;
+			};
 		}
+
+		if (!open && dialog.open) {
+			dialog.close();
+			lastTriggerRef.current?.focus();
+			lastTriggerRef.current = null;
+		}
+		return undefined;
 	}, [open]);
 
 	return (

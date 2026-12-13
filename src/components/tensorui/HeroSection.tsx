@@ -20,10 +20,10 @@ export function HeroSection({ onLaunchSandbox, onOpenGlossary }: HeroSectionProp
 	}, []);
 
 	return (
-		<section id="top" className="border-b border-white/[0.08] py-12 sm:py-16 lg:py-20">
-			<div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+		<section id="top" className="border-b border-white/[0.08] py-12 sm:py-16 lg:flex lg:min-h-[calc(100svh-64px)] lg:items-center lg:py-12">
+			<div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
 				{/* Left 5 cols: Value Proposition & Plain-Language Explanation */}
-				<div className="flex flex-col items-start lg:col-span-5">
+				<div className="pp-enter flex flex-col items-start lg:col-span-5">
 					<span className="inline-flex items-center gap-2 rounded-full border border-[#00e5ff]/30 bg-[#00e5ff]/10 px-3 py-1 text-[12px] font-medium text-[#00e5ff]">
 						<Sparkles className="size-3.5" aria-hidden="true" />
 						Bittensor 子网（Subnet）· Yuma 共识驱动
@@ -82,7 +82,7 @@ export function HeroSection({ onLaunchSandbox, onOpenGlossary }: HeroSectionProp
 				</div>
 
 				{/* Right 7 cols: Interactive Draggable Split-Screen Laser Comparator */}
-				<div className="lg:col-span-7">
+				<div className="pp-enter lg:col-span-7" style={{ animationDelay: "60ms" }}>
 					<div className="overflow-hidden rounded-[12px] border border-white/[0.1] bg-[#0d1016]">
 						{/* Comparator Top Chrome */}
 						<div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0a0c10] px-4 py-2.5">

@@ -719,6 +719,35 @@
 	}
 }
 
+@keyframes pp-enter-up {
+	0% {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes pp-fade-only {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes pp-pulse-line {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(260%);
+	}
+}
+
 @layer utilities {
 	.tnum {
 		font-variant-numeric: tabular-nums;
@@ -879,6 +908,35 @@
 			transform: none !important;
 			transition-duration: 80ms;
 		}
+		.pp-enter {
+			animation: pp-fade-only 140ms ease-out both !important;
+		}
+		.pp-card-lift {
+			transition: border-color 140ms ease !important;
+			transform: none !important;
+		}
+		.pp-pulse-bar {
+			animation: none !important;
+			opacity: 0.35;
+		}
+		.wb-press:active:not(:disabled) {
+			scale: none;
+			transform: none;
+		}
+	}
+	.pp-enter {
+		animation: pp-enter-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+	.pp-card-lift {
+		transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+	}
+	@media (hover: hover) {
+		.pp-card-lift:hover {
+			transform: translateY(-2px);
+		}
+	}
+	.pp-pulse-bar {
+		animation: pp-pulse-line 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 	}
 	.visually-hidden:where(:not(:focus-within, :active)) {
 		position: absolute !important;

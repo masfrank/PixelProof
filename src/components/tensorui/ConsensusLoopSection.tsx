@@ -83,7 +83,7 @@ export function ConsensusLoopSection() {
 						return (
 							<div
 								key={st.num}
-								className="relative flex flex-col justify-between rounded-[10px] border border-white/[0.08] bg-[#0d1016] p-5"
+								className="pp-card-lift relative flex flex-col justify-between overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#0d1016] p-5"
 							>
 								<div>
 									<div className="flex items-center justify-between">
@@ -95,9 +95,17 @@ export function ConsensusLoopSection() {
 									<h3 className="font-headline mt-3 text-[17px] font-bold text-[#f8fafc]">{st.title}</h3>
 									<p className="mt-2 text-[13px] leading-relaxed text-[#94a3b8]">{st.desc}</p>
 								</div>
-								<div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono-num text-[12px] text-[#10b981]">
-									<span>{st.time}</span>
-									{idx < 2 ? <ArrowRight className="hidden size-4 text-[#00e5ff]/60 lg:block" aria-hidden="true" /> : null}
+								<div className="mt-4">
+									<div className="mb-3 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]">
+										<div
+											className="pp-pulse-bar h-full w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#00e5ff] to-transparent"
+											style={{ animationDelay: `${idx * 0.45}s` }}
+										/>
+									</div>
+									<div className="flex items-center justify-between font-mono-num text-[12px] text-[#10b981]">
+										<span>{st.time}</span>
+										{idx < 2 ? <ArrowRight className="hidden size-4 text-[#00e5ff]/60 lg:block" aria-hidden="true" /> : null}
+									</div>
 								</div>
 							</div>
 						);
