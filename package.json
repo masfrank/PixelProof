@@ -1,0 +1,41 @@
+{
+  "name": "pixelproof",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ai-sdk/react": "4.0.199",
+    "@assistant-ui/react": "0.15.38",
+    "@assistant-ui/react-ai-sdk": "1.4.25",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@formkit/auto-animate": "^0.11.0",
+    "@lobehub/streamdown": "^1.4.7",
+    "ai": "7.1.4",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}
