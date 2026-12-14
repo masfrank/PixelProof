@@ -22,7 +22,7 @@ const NotFound = lazy(ROUTE_LOADERS.notFound);
 
 function titleForPath(pathname: string): string {
 	const suffix = BRAND_CONFIG.pageTitleSuffix;
-	if (pathname === "/") return `${suffix} — Bittensor 可验证前端生成与高质量数据服务子网`;
+	if (pathname === "/") return `${suffix} | 可验证的前端交付`;
 	if (pathname === "/login") return `登录 | ${suffix}`;
 	if (pathname === "/workbench") return `运营总览 | ${suffix}`;
 	if (pathname.startsWith("/entities/")) return `节点详情 | ${suffix}`;

@@ -27,7 +27,7 @@ export function ChainStatusSection() {
 		const timer = window.setTimeout(() => {
 			controller.abort();
 			setStatus({ kind: "unavailable" });
-		}, 6_000);
+		}, 11_500);
 		async function load() {
 			try {
 				const res = await fetch("/api/chain-status", {

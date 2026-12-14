@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-fixture-benchmark",
+  "taskId": "onboarding-v1",
+  "generatedAt": "2026-12-14T02:59:35.812Z",
+  "browser": "Chromium 158.0.8127.0",
+  "variants": [
+    {
+      "id": "working",
+      "score": 100,
+      "visualScore": 100,
+      "interactionScore": 100,
+      "gatePassed": true,
+      "viewports": [
+        {
+          "width": 1440,
+          "height": 900,
+          "pixelMatchPercent": 100,
+          "referenceSha256": "d0fe5d134feffeb3182e24fc4c9a6ed0d4369a5a33a5e27269b2c83485403162",
+          "screenshotSha256": "d0fe5d134feffeb3182e24fc4c9a6ed0d4369a5a33a5e27269b2c83485403162",
+          "checks": {
+            "noHorizontalOverflow": true,
+            "consentStartsUnchecked": true,
+            "invalidInputRejected": true,
+            "validSubmissionCompletes": true
+          }
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "pixelMatchPercent": 100,
+          "referenceSha256": "c3df852fdd9bfc015d92990bfc850fea21d2cb84413ebac8c4a668af65bef9a4",
+          "screenshotSha256": "c3df852fdd9bfc015d92990bfc850fea21d2cb84413ebac8c4a668af65bef9a4",
+          "checks": {
+            "noHorizontalOverflow": true,
+            "consentStartsUnchecked": true,
+            "invalidInputRejected": true,
+            "validSubmissionCompletes": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "nonfunctional",
+      "score": 0,
+      "visualScore": 100,
+      "interactionScore": 75,
+      "gatePassed": false,
+      "viewports": [
+        {
+          "width": 1440,
+          "height": 900,
+          "pixelMatchPercent": 100,
+          "referenceSha256": "d0fe5d134feffeb3182e24fc4c9a6ed0d4369a5a33a5e27269b2c83485403162",
+          "screenshotSha256": "d0fe5d134feffeb3182e24fc4c9a6ed0d4369a5a33a5e27269b2c83485403162",
+          "checks": {
+            "noHorizontalOverflow": true,
+            "consentStartsUnchecked": true,
+            "invalidInputRejected": true,
+            "validSubmissionCompletes": false
+          }
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "pixelMatchPercent": 100,
+          "referenceSha256": "c3df852fdd9bfc015d92990bfc850fea21d2cb84413ebac8c4a668af65bef9a4",
+          "screenshotSha256": "c3df852fdd9bfc015d92990bfc850fea21d2cb84413ebac8c4a668af65bef9a4",
+          "checks": {
+            "noHorizontalOverflow": true,
+            "consentStartsUnchecked": true,
+            "invalidInputRejected": true,
+            "validSubmissionCompletes": false
+          }
+        }
+      ]
+    }
+  ]
+}

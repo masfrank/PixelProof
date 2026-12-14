@@ -8,25 +8,19 @@ const snapshot = { chain: "Test fixture", finalizedBlock: "42", finalizedHash: h
 
 function rpc(replies) {
   const requests = [];
-  class Socket extends EventTarget {
-    send(data) {
-      const request = JSON.parse(data);
-      requests.push(request);
-      const reply = replies[request.method];
-      if (reply === undefined) return;
-      queueMicrotask(() => this.dispatchEvent(new MessageEvent("message", {
-        data: JSON.stringify({ jsonrpc: "2.0", id: request.id, ...reply }),
-      })));
-    }
-    close() { this.dispatchEvent(new Event("close")); }
-  }
   return {
     requests,
-    connect(url) {
-      assert.equal(url, "wss://test.finney.opentensor.ai:443");
-      const socket = new Socket();
-      queueMicrotask(() => socket.dispatchEvent(new Event("open")));
-      return socket;
+    async request(url, { method, redirect, body, signal }) {
+      assert.equal(url, "https://test.chain.opentensor.ai");
+      assert.equal(method, "POST");
+      assert.equal(redirect, "error");
+      const request = JSON.parse(body);
+      requests.push(request);
+      const reply = replies[request.method];
+      if (reply === undefined) {
+        await new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason), { once: true }));
+      }
+      return Response.json({ jsonrpc: "2.0", id: request.id, ...reply });
     },
   };
 }
@@ -42,8 +36,15 @@ test("pins the height query to the exact finalized hash", async () => {
 });
 
 test("does not turn malformed responses or timeouts into data", async () => {
-  await assert.rejects(queryTestnet(rpc({ chain_getFinalizedHead: { result: "bad" } })), /Invalid finalized head/);
-  await assert.rejects(queryTestnet({ ...rpc({}), timeoutMs: 5 }), /RPC timeout/);
+  await assert.rejects(queryTestnet(rpc({ system_chain: { result: "Test fixture" }, chain_getFinalizedHead: { result: "bad" } })), /Invalid finalized head/);
+  const keepAlive = setTimeout(() => {}, 100);
+  try { await assert.rejects(queryTestnet({ ...rpc({}), timeoutMs: 5 }), { name: "TimeoutError" }); }
+  finally { clearTimeout(keepAlive); }
+});
+
+test("rejects oversized or mismatched HTTP RPC responses", async () => {
+  await assert.rejects(queryTestnet({ request: async () => new Response(" ".repeat(17_000)) }), /Oversized RPC/);
+  await assert.rejects(queryTestnet({ request: async () => Response.json({jsonrpc: "2.0", id: 99, result: hash}) }), /Invalid RPC response/);
 });
 
 async function serve(t, handler) {

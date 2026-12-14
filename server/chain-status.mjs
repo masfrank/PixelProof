@@ -1,59 +1,54 @@
-const TESTNET_RPC = "wss://test.finney.opentensor.ai:443";
+const TESTNET_RPC = "https://test.chain.opentensor.ai";
 const HASH = /^0x[0-9a-f]{64}$/i;
 const BLOCK_NUMBER = /^0x[0-9a-f]{1,16}$/i;
+const RPC_RESPONSE_LIMIT = 16_384;
 
-export function queryTestnet({ connect = (url) => new WebSocket(url), timeoutMs = 4_500 } = {}) {
-  return new Promise((resolve, reject) => {
-    const socket = connect(TESTNET_RPC);
-    let head;
-    let chain;
-    let height;
-    let done = false;
-    const timer = setTimeout(() => finish(new Error("RPC timeout")), timeoutMs);
-    function finish(error, snapshot) {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      try { socket.close(); } catch { /* A failed connection may already be closed. */ }
-      if (error) reject(error);
-      else resolve(snapshot);
+async function readRpcBody(response) {
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error("Missing RPC body");
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let bytes = 0;
+  let text = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > RPC_RESPONSE_LIMIT) throw new Error("Oversized RPC response");
+      text += decoder.decode(value, { stream: true });
     }
-    function send(id, method, params = []) {
-      socket.send(JSON.stringify({ jsonrpc: "2.0", id, method, params }));
-    }
-    socket.addEventListener("open", () => {
-      if (done) return;
-      try {
-        send(1, "system_chain");
-        send(2, "chain_getFinalizedHead");
-      } catch (error) { finish(error); }
-    }, { once: true });
-    socket.addEventListener("error", () => finish(new Error("RPC connection failed")), { once: true });
-    socket.addEventListener("close", () => finish(new Error("RPC closed before snapshot")), { once: true });
-    socket.addEventListener("message", ({ data }) => {
-      if (done) return;
-      try {
-        if (typeof data !== "string" || data.length > 16_384) throw new Error("Invalid RPC message");
-        const { jsonrpc, id, result, error } = JSON.parse(data);
-        if (![1, 2, 3].includes(id)) return;
-        if (jsonrpc !== "2.0" || error) throw new Error("Invalid RPC response");
-        if (id === 1) {
-          if (typeof result !== "string" || !result.trim() || result.length > 80) throw new Error("Invalid chain name");
-          chain = result;
-        } else if (id === 2) {
-          if (head || typeof result !== "string" || !HASH.test(result)) throw new Error("Invalid finalized head");
-          head = result;
-          send(3, "chain_getHeader", [head]);
-        } else {
-          if (!head || typeof result?.number !== "string" || !BLOCK_NUMBER.test(result.number)) throw new Error("Invalid block number");
-          height = BigInt(result.number).toString();
-        }
-        if (chain !== undefined && head !== undefined && height !== undefined) {
-          finish(null, { chain, finalizedBlock: height, finalizedHash: head });
-        }
-      } catch (error) { finish(error); }
+    return JSON.parse(text + decoder.decode());
+  } catch (error) {
+    void reader.cancel().catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export async function queryTestnet({ request = fetch, timeoutMs = 9_500 } = {}) {
+  const signal = AbortSignal.timeout(timeoutMs);
+  async function call(id, method, params = []) {
+    const response = await request(TESTNET_RPC, {
+      method: "POST", redirect: "error", signal,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
     });
-  });
+    if (!response.ok) {
+      void response.body?.cancel().catch(() => {});
+      throw new Error("RPC HTTP failure");
+    }
+    const packet = await readRpcBody(response);
+    if (packet?.jsonrpc !== "2.0" || packet.id !== id || packet.error) throw new Error("Invalid RPC response");
+    return packet.result;
+  }
+
+  const [chain, head] = await Promise.all([call(1, "system_chain"), call(2, "chain_getFinalizedHead")]);
+  if (typeof chain !== "string" || !chain.trim() || chain.length > 80) throw new Error("Invalid chain name");
+  if (typeof head !== "string" || !HASH.test(head)) throw new Error("Invalid finalized head");
+  const header = await call(3, "chain_getHeader", [head]);
+  if (typeof header?.number !== "string" || !BLOCK_NUMBER.test(header.number)) throw new Error("Invalid block number");
+  return { chain, finalizedBlock: BigInt(header.number).toString(), finalizedHash: head };
 }
 
 export function createChainStatusHandler({ probe = queryTestnet, now = Date.now } = {}) {
