@@ -27,10 +27,10 @@ export function LeaderboardSection() {
 				<div className="flex flex-wrap items-end justify-between gap-4">
 					<div>
 						<div className="font-mono-num text-[12px] font-semibold uppercase tracking-wider text-[#00e5ff]">
-							03 / Subnet Metagraph · 开放竞争实时排行
+							03 / Metagraph 模拟榜 · 示例数据
 						</div>
 						<h2 className="font-headline mt-1.5 text-2xl font-bold text-[#f8fafc] sm:text-3xl">
-							子网 Metagraph 贡献者榜：客观质量决定 TAO (τ) 排放
+							贡献者排行演示 · 非链上数据
 						</h2>
 					</div>
 
@@ -38,7 +38,7 @@ export function LeaderboardSection() {
 						{[
 							{ id: "all" as const, label: "全部贡献者" },
 							{ id: "ssim" as const, label: "视觉还原优先" },
-							{ id: "streak" as const, label: "连续零 Bug" },
+							{ id: "streak" as const, label: "连续通过" },
 						].map((tab) => (
 							<button
 								key={tab.id}
@@ -65,7 +65,7 @@ export function LeaderboardSection() {
 								<th className="px-4 py-3 font-medium">SSIM 还原度</th>
 								<th className="px-4 py-3 font-medium">沙盒通过率</th>
 								<th className="px-4 py-3 font-medium">Incentive 权重</th>
-								<th className="px-4 py-3 text-right font-medium">日释放 (Daily τ)</th>
+								<th className="px-4 py-3 text-right font-medium">模拟日释放</th>
 							</tr>
 						</thead>
 						<tbody className="divide-y divide-white/[0.06] font-mono-num">

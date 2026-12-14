@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-	allocateYumaSoftmax,
+	estimateDemoWeights,
 	INITIAL_CHECKS,
 	runMinerAuditInIframe,
 	type AuditLogEntry,
@@ -59,7 +59,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 			id: 1,
 			timestamp: "16:50:00",
 			level: "info",
-			message: "Validator 双引擎 [Playwright + Agent 原生 ego-lite 协议] 已就绪。可先点「注入 TC-05 动态变异」检验静态贴图作弊，或直接「运行双引擎验证」。",
+			message: "浏览器 iframe 演示已就绪。可先注入 TC-05 动态变异，再运行评分演示。",
 		},
 	]);
 
@@ -188,7 +188,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 			}
 		}
 
-		const weighted = allocateYumaSoftmax(rawResults, 6, 60);
+		const weighted = estimateDemoWeights(rawResults, 6, 60);
 		const map: Partial<Record<MinerMeta["id"], MinerAuditResult>> = {};
 		for (const r of weighted) {
 			map[r.meta.id] = r;
@@ -226,14 +226,14 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 							01 / Live Validator Sandbox · 成果可验证性演示
 						</div>
 						<h2 className="font-headline mt-1.5 text-2xl font-bold text-[#f8fafc] sm:text-3xl">
-							双引擎自动验证：如何从开放竞争中筛选“零 Bug 数据”
+							评分演示：从页面还原到交互验收
 						</h2>
 						<p className="mt-1.5 text-[14px] text-[#94a3b8]">
-							验证者通过 Playwright 自动化断言 + Agent 原生 ego-lite 协议模拟真实交互，12 秒内完成视觉还原、状态机拦截、金融合规与防作弊审计。
+							本页在 iframe 内对预置页面执行部分 DOM 断言。视觉分与性能指标是示例值，不代表正式 Validator 的测量。
 						</p>
 					</div>
 					<span className="font-mono-num rounded-[6px] border border-white/[0.1] bg-[#0d1016] px-3 py-1.5 text-[12px] text-[#94a3b8]">
-						双引擎：Playwright + Agent 原生 ego-lite 协议
+						运行模式：本地 iframe 演示
 					</span>
 				</div>
 
@@ -400,7 +400,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 							) : (
 								<Play className="size-3.5 fill-current" aria-hidden="true" />
 							)}
-							<span>{isAuditing ? "双引擎验证中..." : "运行双引擎验证"}</span>
+							<span>{isAuditing ? "双引擎验证中..." : "运行评分演示"}</span>
 						</button>
 					</div>
 				</div>
@@ -515,7 +515,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 						<div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
 							<div>
 								<span className="font-mono-num text-[12px] text-[#00e5ff]">
-									Step 3 · Validator 客观评分诊断（Playwright + ego-lite 协议）
+									Step 3 · 评分演示与断言诊断
 								</span>
 								<h3 className="font-headline mt-0.5 text-base font-bold text-[#f8fafc]">
 									{selectedMeta.uid} · {selectedMeta.name}（{selectedMeta.modelStack}）
@@ -716,7 +716,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 						<div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0b0e14] px-4 py-3">
 							<div className="flex items-center gap-2 font-mono-num text-[12px] font-semibold text-[#e2e8f0]">
 								<Terminal className="size-3.5 text-[#00e5ff]" aria-hidden="true" />
-								<span>Playwright + ego-lite 验证者实时日志</span>
+								<span>浏览器演示日志</span>
 							</div>
 							<button
 								type="button"
@@ -733,7 +733,7 @@ export function LiveValidatorSandbox({ externalTriggerCount }: LiveValidatorSand
 							className="h-[290px] flex-1 space-y-1.5 overflow-y-auto p-4 font-mono-num text-[12px] leading-relaxed"
 						>
 							{logs.length === 0 ? (
-								<div className="text-[#64748b]">日志已清空，点击「运行双引擎验证」开始记录。</div>
+								<div className="text-[#64748b]">日志已清空，点击「运行评分演示」开始记录。</div>
 							) : (
 								logs.map((item) => (
 									<div key={item.id}>

@@ -106,7 +106,7 @@ export async function runMinerAuditInIframe(params: {
 		throw new Error(`Sandbox iframe not ready for ${meta.uid}`);
 	}
 
-	onLog("info", `Validator 双引擎 [Playwright + ego-lite] 开始验证 ${meta.uid}（${meta.name}）...`);
+	onLog("info", `浏览器 iframe 演示开始验证 ${meta.uid}（${meta.name}）...`);
 
 	// 1. Gate: DOM semantics & screenshot wrapper check
 	patchCheck("gate", "running", "检测真实 DOM 交互控件与静态图片占屏比...");
@@ -273,7 +273,7 @@ export async function runMinerAuditInIframe(params: {
 	}
 
 	// 6. TC-04 Mobile viewport overflow & Bounding-Box collision detection
-	patchCheck("tc04", "running", "ego-lite 切换 390px 视口检测溢出与 Bounding Box 碰撞...");
+	patchCheck("tc04", "running", "切换 390px 视口检测溢出与 Bounding Box 碰撞...");
 	const wasMobile = shellEl?.classList.contains("is-mobile") ?? false;
 	shellEl?.classList.add("is-mobile");
 	await sleep(240);
@@ -341,7 +341,7 @@ export async function runMinerAuditInIframe(params: {
 	};
 }
 
-export function allocateYumaSoftmax(results: MinerAuditResult[], beta = 6, threshold = 60): MinerAuditResult[] {
+export function estimateDemoWeights(results: MinerAuditResult[], beta = 6, threshold = 60): MinerAuditResult[] {
 	const eligible = results.filter((r) => r.finalScore >= threshold);
 	const denom = eligible.reduce((acc, r) => acc + Math.exp((beta * r.finalScore) / 100), 0);
 	return results.map((r) => ({

@@ -82,7 +82,7 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 						04 / 商业模式与市场依据 · 数据服务商闭环
 					</div>
 					<h2 className="font-headline mt-1.5 text-2xl font-bold text-[#f8fafc] sm:text-3xl">
-						商业闭环：AI 编程大厂采购可验证数据，企业直连子网 API
+						商业化方案 · 数据交付与 API 契约示例
 					</h2>
 
 					<div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -94,14 +94,14 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 									<span>核心买单方 1 · Cursor / v0 / 大模型厂商</span>
 								</div>
 								<h3 className="font-headline mt-2 text-xl font-bold text-[#f8fafc]">
-									稀缺可验证的“设计稿 → 零 Bug 代码”评测集与 RLHF 数据
+									设计稿、前端实现与诊断证据的配对数据
 								</h3>
 								<p className="mt-2.5 text-[13.5px] leading-relaxed text-[#94a3b8]">
 									PixelProof 本质是去中心化前端数据服务商平台：每轮由 Playwright + Agent 原生 ego-lite 协议产出的三元组（原始设计稿 + 通过验证的代码 + 失败负样本与诊断日志），直接供应给 Cursor、v0 及基座模型团队用于 Benchmark 评测与强化学习（RLHF）。
 								</p>
 
 								<div className="mt-5 rounded-[10px] border border-white/[0.08] bg-[#07080a] p-4">
-									<div className="font-mono-num text-[12px] text-[#94a3b8]">累计沉淀可验证数据样本（设计稿 + 零 Bug 代码 + 诊断日志）</div>
+									<div className="font-mono-num text-[12px] text-[#94a3b8]">计数器演示 · 非实际数据集规模</div>
 									<div className="font-mono-num mt-1 text-3xl font-bold text-[#00e5ff]">
 										{datasetCount.toLocaleString("en-US")}
 									</div>
@@ -143,7 +143,7 @@ export function CommercialApiSection({ onOpenGlossary }: { onOpenGlossary: () =>
 								<div className="flex items-center gap-2">
 									<Terminal className="size-4 text-[#00e5ff]" aria-hidden="true" />
 									<span className="text-[13.5px] font-semibold text-[#f8fafc]">
-										核心买单方 2 · 企业前端团队调用子网生成 API
+										企业生成 API · 交互示例，未上线
 									</span>
 								</div>
 

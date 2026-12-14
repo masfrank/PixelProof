@@ -58,7 +58,7 @@ export function ConsensusLoopSection() {
 			num: "03 · Sandbox & Yuma",
 			icon: Scale,
 			title: "双引擎仲裁与 Yuma 激励分配",
-			desc: "Validator 在隔离沙盒运行 Playwright + Agent 原生 ego-lite 协议完成客观评分，通过 Yuma 共识剔除离群评估者，按 Softmax(β=6) 分配 TAO (τ) 权重。",
+			desc: "方案：Validator 在隔离浏览器中实测，并把本地评分快照归一化成候选权重。演示不提交链上权重，也不运行 Yuma 共识。",
 			time: "7.0–12.0s · 权重上链",
 		},
 	];
