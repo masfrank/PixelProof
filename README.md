@@ -1,11 +1,13 @@
 # PixelProof
 
 > **赛道一 · 构建子网（Build a Subnet） | Proof of Intelligence: AI Ideathon**  
-> **面向 AI 编程大厂与企业的“设计稿 → 零 Bug 前端代码”数据服务商平台，采用 Playwright + Agent 原生 ego-lite 协议双引擎 12 秒自动验收。**
+> Bittensor 前端评测子网原型：用可重复的检查判断页面是否还原设计、能否走通交互。
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmasfrank%2FPixelProof)
 
 ---
+
+**当前可用能力：** [只读测试网观测](docs/CHAIN-STATUS.md)读取已最终确认的区块。首页沙盒、排行榜、商业 API 示例均不是链上生产数据；本分支没有部署子网、注册 NetUID 或提交链上权重。以下是方案设计，不等于已上线能力。
 
 ## 核心机制与评审维度对齐
 

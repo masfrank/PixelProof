@@ -30,28 +30,26 @@ export function HeroSection({ onLaunchSandbox, onOpenGlossary }: HeroSectionProp
 					</span>
 
 					<h1 className="font-headline mt-5 text-[clamp(2rem,3.4vw,3.15rem)] font-bold leading-[1.12] text-[#f8fafc]">
-						面向 AI 大厂与企业的“设计稿 → 零 Bug 前端”可验证数据子网
+						让前端生成不只像设计稿，也能走通交互
 					</h1>
 
 					<p className="mt-4 text-[15px] leading-relaxed text-[#94a3b8]">
-						Cursor、v0 与大模型厂商急需可衡量、可验证的“设计稿 → 零 Bug 前端代码”评测集与 RLHF 数据。PixelProof 基于{" "}
-						<strong className="font-semibold text-[#e2e8f0]">Bittensor 开放竞争网络</strong>，由全球贡献者（Miner）竞速交付代码，验证者（Validator）以{" "}
-						<span className="font-mono-num text-[#00e5ff]">Playwright + Agent 原生 ego-lite 协议</span> 12 秒完成客观评分与链上激励分配，同时向企业开放高还原生成 API。
+						PixelProof 是面向 Bittensor 的前端评测子网原型。Miner 根据设计和交互要求交付页面，Validator 按视觉还原、状态变化和性能验收。当前页面提供浏览器演示与独立的测试网观测。
 					</p>
 
 					{/* 3-Column Monospace KPI Strip */}
 					<div className="mt-7 grid w-full grid-cols-3 divide-x divide-white/[0.08] rounded-[10px] border border-white/[0.08] bg-[#0d1016]">
 						<div className="px-2.5 py-3 sm:px-4 sm:py-3.5">
-							<div className="font-mono-num text-xl font-bold text-[#00e5ff] sm:text-2xl">&lt; 12s</div>
-							<div className="mt-1 text-[11px] text-[#94a3b8] sm:text-[12px]">双引擎自动出分</div>
+							<div className="font-mono-num text-xl font-bold text-[#00e5ff] sm:text-2xl">DESIGN</div>
+							<div className="mt-1 text-[11px] text-[#94a3b8] sm:text-[12px]">视觉还原</div>
 						</div>
 						<div className="px-2.5 py-3 sm:px-4 sm:py-3.5">
-							<div className="font-mono-num text-xl font-bold text-[#10b981] sm:text-2xl">99.2%</div>
-							<div className="mt-1 text-[11px] text-[#94a3b8] sm:text-[12px]">Top Miner 还原度</div>
+							<div className="font-mono-num text-xl font-bold text-[#10b981] sm:text-2xl">FLOW</div>
+							<div className="mt-1 text-[11px] text-[#94a3b8] sm:text-[12px]">交互路径</div>
 						</div>
 						<div className="px-2.5 py-3 sm:px-4 sm:py-3.5">
-							<div className="font-mono-num text-xl font-bold text-[#f8fafc] sm:text-2xl">148万+</div>
-							<div className="mt-1 text-[11px] text-[#94a3b8] sm:text-[12px]">可验证 RLHF 样本</div>
+							<div className="font-mono-num text-xl font-bold text-[#f8fafc] sm:text-2xl">PROOF</div>
+							<div className="mt-1 text-[11px] text-[#94a3b8] sm:text-[12px]">评分证据</div>
 						</div>
 					</div>
 
@@ -63,7 +61,7 @@ export function HeroSection({ onLaunchSandbox, onOpenGlossary }: HeroSectionProp
 							className="wb-press inline-flex items-center gap-2 rounded-[8px] bg-[#00e5ff] px-5 py-2.5 text-[14px] font-semibold text-[#041216] transition-colors duration-150 hover:bg-[#38efff]"
 						>
 							<Play className="size-4 fill-current" aria-hidden="true" />
-							<span>启动实时验证沙盒</span>
+							<span>打开验证演示</span>
 						</button>
 
 						<button
@@ -120,7 +118,7 @@ export function HeroSection({ onLaunchSandbox, onOpenGlossary }: HeroSectionProp
 								<div className="w-full max-w-[440px] rounded-[12px] border border-white/[0.12] bg-[#111622] p-3.5 sm:p-5">
 									<div className="flex items-center justify-between gap-2">
 										<div className="min-w-0">
-											<span className="text-[12px] font-medium text-[#10b981]">Miner UID #14 · 实时渲染页面</span>
+											<span className="text-[12px] font-medium text-[#10b981]">示例 Miner #14 · 渲染页面</span>
 											<h2 className="font-headline mt-0.5 truncate text-base font-bold text-[#f8fafc] sm:text-lg">
 												NovaVault 金融开户页
 											</h2>
@@ -161,7 +159,7 @@ export function HeroSection({ onLaunchSandbox, onOpenGlossary }: HeroSectionProp
 									</div>
 
 									<div className="mt-4 flex items-center justify-between gap-3">
-										<span className="font-mono-num text-[12px] text-[#94a3b8]">Miner UID #14 · 头部贡献者</span>
+										<span className="font-mono-num text-[12px] text-[#94a3b8]">示例 Miner #14</span>
 										<span className="shrink-0 rounded-[7px] bg-[#00e5ff] px-3.5 py-2 text-[12px] font-bold text-[#041216] sm:px-4">
 											确认并提交开户
 										</span>

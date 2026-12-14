@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { ChainStatusSection } from "../components/tensorui/ChainStatusSection";
 import { CommercialApiSection } from "../components/tensorui/CommercialApiSection";
 import { ConsensusLoopSection } from "../components/tensorui/ConsensusLoopSection";
 import { HeroSection } from "../components/tensorui/HeroSection";
@@ -32,6 +33,10 @@ export default function TensorHomePage() {
 					onLaunchSandbox={handleLaunchAndAudit}
 					onOpenGlossary={() => setGlossaryOpen(true)}
 				/>
+				<ChainStatusSection />
+				<div className="mx-auto max-w-6xl px-4 pb-3 text-sm text-slate-300 sm:px-6">
+					以下为交互原型：沙盒、贡献者排名与激励数值均为示例，不是链上结果。
+				</div>
 				<LiveValidatorSandbox externalTriggerCount={auditTrigger} />
 				<ConsensusLoopSection />
 				<LeaderboardSection />

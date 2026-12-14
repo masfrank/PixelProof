@@ -1,11 +1,22 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { chainStatusHandler } from "./server/chain-status.mjs";
+
+function chainStatusMiddleware(req: IncomingMessage, res: ServerResponse, next: () => void) {
+	if (req.url?.split("?")[0] !== "/api/chain-status") { next(); return; }
+	void chainStatusHandler(req, res);
+}
 
 const proxyTarget = process.env.VITE_PROXY_TARGET || "http://127.0.0.1:18080";
 
 export default defineConfig({
-	plugins: [react(), tailwindcss()],
+	plugins: [react(), tailwindcss(), {
+		name: "pixelproof-chain-status",
+		configureServer(server) { server.middlewares.use(chainStatusMiddleware); },
+		configurePreviewServer(server) { server.middlewares.use(chainStatusMiddleware); },
+	}],
 	server: {
 		port: 18081,
 		host: "0.0.0.0",

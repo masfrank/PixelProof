@@ -1,5 +1,5 @@
 import { BookOpen, Menu, Play, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface TensorNavbarProps {
 	onRunDemo: () => void;
@@ -7,30 +7,13 @@ interface TensorNavbarProps {
 }
 
 export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
-	const [blockHeight, setBlockHeight] = useState(4892104);
-	const [epochRemain, setEpochRemain] = useState(8.4);
 	const [mobileOpen, setMobileOpen] = useState(false);
 
-	useEffect(() => {
-		const timer = window.setInterval(() => {
-			setEpochRemain((prev) => {
-				const next = Number((prev - 0.2).toFixed(1));
-				if (next <= 0) {
-					setBlockHeight((b) => b + 1);
-					return 12.0;
-				}
-				return next;
-			});
-		}, 200);
-		return () => window.clearInterval(timer);
-	}, []);
-
-	const progressPct = Math.max(0, Math.min(100, ((12 - epochRemain) / 12) * 100));
-
 	const navLinks = [
-		{ href: "#sandbox", label: "验证沙盒" },
+		{ href: "#network", label: "测试网" },
+		{ href: "#sandbox", label: "验证演示" },
 		{ href: "#consensus", label: "激励与架构" },
-		{ href: "#leaderboard", label: "Metagraph 榜" },
+		{ href: "#leaderboard", label: "模拟榜" },
 		{ href: "#commercial", label: "商业闭环" },
 	];
 
@@ -51,7 +34,7 @@ export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
 						</span>
 					</a>
 					<span className="font-mono-num hidden shrink-0 rounded-[6px] border border-white/[0.12] bg-white/[0.04] px-2 py-0.5 text-[12px] text-[#00e5ff] sm:inline-flex">
-						Build a Subnet · 数据服务子网
+						BUILD A SUBNET · PROTOTYPE
 					</span>
 				</div>
 
@@ -76,30 +59,9 @@ export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
 					</button>
 				</nav>
 
-				{/* Right: Live 12s Bittensor Block Ticker & CTA */}
+				{/* Right: status link and demo CTA */}
 				<div className="flex items-center gap-2.5">
-					<div
-						className="hidden items-center gap-3 rounded-[8px] border border-white/[0.08] bg-[#0d1016] px-3 py-1.5 md:flex"
-						title="Bittensor 每 12 秒出块，验证者按 Epoch 汇总权重"
-					>
-						<span className="inline-flex items-center gap-1.5 text-[12px] font-mono-num text-[#cbd5e1]">
-							<span className="size-2 rounded-full bg-[#10b981]" aria-hidden="true" />
-							Block #{blockHeight.toLocaleString("en-US")}
-						</span>
-						<span className="h-3.5 w-px bg-white/10" aria-hidden="true" />
-						<div className="flex items-center gap-2">
-							<span className="font-mono-num text-[12px] text-[#94a3b8]">
-								Epoch 12s: <strong className="text-[#00e5ff]">{epochRemain.toFixed(1)}s</strong>
-							</span>
-							<span className="h-1.5 w-14 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-								<span
-									className="block h-full bg-[#00e5ff] transition-[width] duration-150"
-									style={{ width: `${progressPct}%` }}
-								/>
-							</span>
-						</div>
-					</div>
-
+					<a href="#network" className="hidden rounded-md border border-white/15 px-2 py-1 font-mono text-xs text-cyan-200 md:inline-flex">TESTNET ↗</a>
 					<button
 						type="button"
 						onClick={onRunDemo}
@@ -107,7 +69,7 @@ export function TensorNavbar({ onRunDemo, onOpenGlossary }: TensorNavbarProps) {
 					>
 						<Play className="size-3.5 shrink-0" aria-hidden="true" />
 						<span className="sm:hidden">运行验证</span>
-						<span className="hidden sm:inline">运行双引擎验证</span>
+						<span className="hidden sm:inline">运行验证演示</span>
 					</button>
 
 					<button
